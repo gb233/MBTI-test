@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI 性格测试 - 发现真实的自己</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 - 极简设计 -->
+        <section id="welcome" class="page active">
+            <div class="hero-illustration">
+                <div class="character-row">
+                    <div class="character analyst">🧙‍♂️</div>
+                    <div class="character diplomat">🧝‍♀️</div>
+                    <div class="character sentinel">👮‍♂️</div>
+                    <div class="character explorer">🎨</div>
+                </div>
+            </div>
+            <div class="welcome-content">
+                <h1 class="hero-title">"终于有人懂我了"</h1>
+                <p class="hero-subtitle">只需 10 分钟，获得一份关于「你是谁」以及「为什么你会这样做」的准确描述</p>
+                <button class="btn-primary" onclick="startTest()">
+                    开始测试
+                    <span class="arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 测试页面 -->
+        <section id="quiz" class="page">
+            <div class="quiz-header">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">1 / 48</span>
+            </div>
+            <div class="quiz-content">
+                <div class="question-card">
+                    <span class="question-number" id="questionNumber">问题 1</span>
+                    <h2 class="question-text" id="questionText">加载中...</h2>
+                    <div class="options" id="optionsContainer">
+                        <!-- 选项将通过JS动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结果页面 -->
+        <section id="result" class="page">
+            <div class="result-content">
+                <div class="result-header">
+                    <span class="result-badge">你的性格类型</span>
+                    <h1 class="type-code" id="typeCode">----</h1>
+                    <h2 class="type-name" id="typeName">加载中...</h2>
+                </div>
+
+                <div class="type-tags" id="typeTags">
+                    <!-- 标签将通过JS动态生成 -->
+                </div>
+
+                <!-- 维度得分图表 -->
+                <div class="dimensions-chart">
+                    <h3>维度分析</h3>
+                    <div class="chart-container">
+                        <div class="chart-row">
+                            <div class="chart-label">外向 (E)</div>
+                            <div class="chart-bar">
+                                <div class="chart-fill" id="eBar"></div>
+                            </div>
+                            <div class="chart-label">内向 (I)</div>
+                        </div>
+                        <div class="chart-row">
+                            <div class="chart-label">感觉 (S)</div>
+                            <div class="chart-bar">
+                                <div class="chart-fill" id="sBar"></div>
+                            </div>
+                            <div class="chart-label">直觉 (N)</div>
+                        </div>
+                        <div class="chart-row">
+                            <div class="chart-label">思考 (T)</div>
+                            <div class="chart-bar">
+                                <div class="chart-fill" id="tBar"></div>
+                            </div>
+                            <div class="chart-label">情感 (F)</div>
+                        </div>
+                        <div class="chart-row">
+                            <div class="chart-label">判断 (J)</div>
+                            <div class="chart-bar">
+                                <div class="chart-fill" id="jBar"></div>
+                            </div>
+                            <div class="chart-label">知觉 (P)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 性格描述 -->
+                <div class="type-description">
+                    <h3>性格概述</h3>
+                    <p id="typeDescription">加载中...</p>
+                </div>
+
+                <!-- 性格特征 -->
+                <div class="traits-section">
+                    <h3>核心特质</h3>
+                    <div class="traits-grid" id="traitsGrid">
+                        <!-- 特质将通过JS动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 优势与劣势 -->
+                <div class="strengths-weaknesses">
+                    <div class="strengths">
+                        <h3>✨ 优势</h3>
+                        <ul id="strengthsList">
+                            <!-- 将通过JS动态生成 -->
+                        </ul>
+                    </div>
+                    <div class="weaknesses">
+                        <h3>⚠️ 发展领域</h3>
+                        <ul id="weaknessesList">
+                            <!-- 将通过JS动态生成 -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 职业建议 -->
+                <div class="career-section">
+                    <h3>💼 适合的职业领域</h3>
+                    <div class="career-tags" id="careerTags">
+                        <!-- 将通过JS动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 人际关系 -->
+                <div class="relationship-section">
+                    <h3>🤝 人际关系</h3>
+                    <p id="relationshipText">加载中...</p>
+                </div>
+
+                <!-- 著名人物 -->
+                <div class="famous-section">
+                    <h3>🌟 同类型名人</h3>
+                    <div class="famous-list" id="famousList">
+                        <!-- 将通过JS动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 重新测试 -->
+                <button class="btn-primary" onclick="restartTest()">
+                    重新测试
+                    <span class="arrow">↻</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
